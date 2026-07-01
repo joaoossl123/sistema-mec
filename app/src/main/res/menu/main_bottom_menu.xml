@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/nav_clientes"
+        android:icon="@drawable/ic_nav_clientes_24"
+        android:title="@string/clientes" />
+    <item
+        android:id="@+id/nav_veiculos"
+        android:icon="@drawable/ic_nav_veiculo_24"
+        android:title="@string/veiculos" />
+    <item
+        android:id="@+id/nav_os"
+        android:icon="@drawable/ic_nav_os_24"
+        android:title="@string/nav_label_os" />
+    <item
+        android:id="@+id/nav_gestao"
+        android:icon="@drawable/ic_nav_gestao_24"
+        android:title="@string/gestao_titulo" />
+    <item
+        android:id="@+id/nav_api"
+        android:icon="@drawable/ic_nav_config_24"
+        android:title="@string/config_nav_label" />
+</menu>

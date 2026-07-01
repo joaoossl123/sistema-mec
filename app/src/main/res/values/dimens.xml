@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="screen_padding_horizontal">20dp</dimen>
+    <dimen name="screen_padding_vertical">16dp</dimen>
+    <dimen name="section_spacing">20dp</dimen>
+    <dimen name="card_corner">12dp</dimen>
+    <dimen name="card_elevation">1dp</dimen>
+    <dimen name="list_item_spacing">10dp</dimen>
+    <dimen name="fab_margin">20dp</dimen>
+    <dimen name="bottom_nav_height_extended">80dp</dimen>
+    <dimen name="bottom_nav_content_inset">88dp</dimen>
+    <dimen name="toolbar_elevation">4dp</dimen>
+</resources>

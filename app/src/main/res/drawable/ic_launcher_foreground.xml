@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Chave de boca (oficina mecânica) -->
+    <path
+        android:fillColor="@color/on_primary"
+        android:pathData="M54,28c-8.28,0 -15,6.72 -15,15c0,5.52 3.01,10.33 7.47,12.94L44,68h8l2.53,-12.06C58.99,53.33 62,48.52 62,43c0,-8.28 -6.72,-15 -15,-15zM54,34c5.52,0 10,4.48 10,10s-4.48,10 -10,10 -10,-4.48 -10,-10 4.48,-10 10,-10z" />
+    <path
+        android:fillColor="@color/on_primary"
+        android:pathData="M38,72h32v6H38z" />
+    <path
+        android:fillColor="@color/secondary"
+        android:pathData="M30,78h48c2.21,0 4,1.79 4,4v4c0,2.21 -1.79,4 -4,4H30c-2.21,0 -4,-1.79 -4,-4v-4c0,-2.21 1.79,-4 4,-4z" />
+</vector>
