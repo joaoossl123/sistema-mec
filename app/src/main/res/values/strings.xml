@@ -34,6 +34,10 @@
     <string name="secao_pecas">Peças</string>
     <string name="adicionar_servico">Adicionar Serviço</string>
     <string name="adicionar_peca">Adicionar Peça</string>
+    <string name="catalogo_selecionar">📋 Selecionar do catálogo</string>
+    <string name="catalogo_precisa_servidor">Para usar o catálogo, configure e faça login na aba \"Servidor\".</string>
+    <string name="catalogo_indisponivel">Catálogo indisponível. Verifique a conexão com o servidor.</string>
+    <string name="catalogo_vazio">Nenhum item no catálogo. Cadastre produtos/serviços no app web ou desktop.</string>
     <string name="finalizar_os">Finalizar OS</string>
     <string name="consultar_placa_api">Consultar placa</string>
     <string name="sem_dados">Sem dados cadastrados.</string>
@@ -174,4 +178,56 @@
     <string name="chart_servicos_fechadas">Serviços (fechadas)</string>
 
     <string name="sem_cliente">Sem cliente</string>
+
+    <!-- Integração com servidor (banco SQL compartilhado) -->
+    <string name="servidor_nav_label">Servidor</string>
+    <string name="servidor_titulo">Servidor / Nuvem</string>
+    <string name="servidor_secao_conexao">Conexão com o servidor</string>
+    <string name="servidor_conexao_dica">Emulador: use http://10.0.2.2:3000. Celular na mesma rede: use http://IP_DO_PC:3000.</string>
+    <string name="servidor_url_hint">Endereço do servidor (ex.: http://192.168.0.10:3000)</string>
+    <string name="servidor_testar">Testar</string>
+    <string name="servidor_status_desconhecido">Status: não testado.</string>
+    <string name="servidor_status_ok">Status: conectado ao servidor ✔</string>
+    <string name="servidor_status_falha">Status: não foi possível conectar ✖</string>
+    <string name="servidor_testando">Testando conexão…</string>
+    <string name="servidor_url_salva">Endereço do servidor salvo.</string>
+    <string name="servidor_secao_login">Login no servidor</string>
+    <string name="servidor_criar_conta">Criar conta</string>
+    <string name="servidor_nao_logado">Não conectado. Faça login para sincronizar.</string>
+    <string name="servidor_logado_fmt">Conectado como: %1$s</string>
+    <string name="servidor_login_ok">Login realizado no servidor.</string>
+    <string name="servidor_precisa_login">Faça login no servidor primeiro.</string>
+    <string name="servidor_secao_sync">Sincronização</string>
+    <string name="servidor_sync_dica">Envia os dados locais deste aparelho para o banco central (aparecem na Web e no App Local).</string>
+    <string name="servidor_enviar_tudo">Enviar meus dados para o servidor</string>
+    <string name="servidor_enviando">Enviando dados…</string>
+    <string name="servidor_enviado_fmt">Enviado: %1$d clientes, %2$d veículos, %3$d OS, %4$d serviços, %5$d peças, %6$d vistorias.</string>
+    <string name="servidor_erro_fmt">Erro ao sincronizar: %1$s</string>
+
+    <!-- Vistoria / Checklist -->
+    <string name="vistoria_titulo">Vistoria do veículo</string>
+    <string name="vistoria_secao">Vistoria / Checklist</string>
+    <string name="vistoria_entrada">Vistoria de entrada</string>
+    <string name="vistoria_saida">Vistoria de saída</string>
+    <string name="vistoria_nenhuma">Nenhuma vistoria registrada.</string>
+    <string name="vistoria_cabecalho_entrada">Vistoria de ENTRADA — OS #%1$d</string>
+    <string name="vistoria_cabecalho_saida">Vistoria de SAÍDA — OS #%1$d</string>
+    <string name="vistoria_km">Quilometragem</string>
+    <string name="vistoria_nivel">Nível de combustível</string>
+    <string name="vistoria_responsavel">Responsável pela vistoria</string>
+    <string name="vistoria_observacoes">Observações gerais (riscos, amassados, itens faltando…)</string>
+    <string name="vistoria_checklist">Checklist dos itens</string>
+    <string name="vistoria_item_obs">Observação do item</string>
+    <string name="vistoria_estado_ok">OK</string>
+    <string name="vistoria_estado_avaria">Avaria</string>
+    <string name="vistoria_estado_na">N/A</string>
+    <string name="vistoria_salvar">Salvar vistoria</string>
+    <string name="vistoria_salva">Vistoria salva.</string>
+    <string name="vistoria_sem_veiculo">Veículo da OS não encontrado.</string>
+
+    <!-- Aprovação do cliente -->
+    <string name="aprovacao_enviar">Enviar para aprovação do cliente</string>
+    <string name="aprovacao_precisa_servidor">Para enviar a aprovação, configure e faça login na aba \"Servidor\".</string>
+    <string name="aprovacao_enviando">Gerando link de aprovação…</string>
+    <string name="aprovacao_link_titulo">Link de aprovação</string>
 </resources>

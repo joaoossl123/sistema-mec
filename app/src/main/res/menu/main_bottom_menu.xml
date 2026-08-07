@@ -17,6 +17,10 @@
         android:icon="@drawable/ic_nav_gestao_24"
         android:title="@string/gestao_titulo" />
     <item
+        android:id="@+id/nav_servidor"
+        android:icon="@drawable/ic_nav_sync_24"
+        android:title="@string/servidor_nav_label" />
+    <item
         android:id="@+id/nav_api"
         android:icon="@drawable/ic_nav_config_24"
         android:title="@string/config_nav_label" />

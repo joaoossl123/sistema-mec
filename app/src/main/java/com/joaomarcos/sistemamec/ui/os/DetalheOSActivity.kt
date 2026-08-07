@@ -1,6 +1,8 @@
 package com.joaomarcos.sistemamec.ui.os
 
 import android.app.AlertDialog
+import android.content.Intent
+import android.net.Uri
 import android.os.Bundle
 import android.widget.Button
 import android.widget.EditText
@@ -17,6 +19,9 @@ import com.joaomarcos.sistemamec.ui.common.setupAppToolbar
 import com.joaomarcos.sistemamec.data.db.AppDatabase
 import com.joaomarcos.sistemamec.data.entity.PecaEntity
 import com.joaomarcos.sistemamec.data.entity.ServicoEntity
+import com.joaomarcos.sistemamec.data.remote.ApiClient
+import com.joaomarcos.sistemamec.data.remote.ServerConfig
+import com.joaomarcos.sistemamec.data.remote.SyncManager
 import com.joaomarcos.sistemamec.util.OsPdfHtmlExporter
 import com.joaomarcos.sistemamec.util.PdfShareHelper
 import kotlinx.coroutines.Dispatchers
@@ -36,7 +41,9 @@ class DetalheOSActivity : AppCompatActivity() {
     private lateinit var txtServicos: TextView
     private lateinit var txtPecas: TextView
     private lateinit var txtTotal: TextView
+    private lateinit var txtVistorias: TextView
     private lateinit var switchPago: Switch
+    private var veiculoIdAtual: Int = 0
 
     private val brl: NumberFormat by lazy {
         NumberFormat.getCurrencyInstance(Locale("pt", "BR"))
@@ -55,6 +62,7 @@ class DetalheOSActivity : AppCompatActivity() {
         txtServicos = findViewById(R.id.txtServicos)
         txtPecas = findViewById(R.id.txtPecas)
         txtTotal = findViewById(R.id.txtTotal)
+        txtVistorias = findViewById(R.id.txtVistorias)
         switchPago = findViewById(R.id.switchPago)
 
         findViewById<Button>(R.id.btnAdicionarServico).setOnClickListener { showServicoDialog() }
@@ -62,6 +70,9 @@ class DetalheOSActivity : AppCompatActivity() {
         findViewById<Button>(R.id.btnExportarPdf).setOnClickListener { compartilharResumo() }
         findViewById<Button>(R.id.btnFinalizar).setOnClickListener { finalizarOs() }
         findViewById<Button>(R.id.btnExcluirOs).setOnClickListener { excluirOs() }
+        findViewById<Button>(R.id.btnVistoriaEntrada).setOnClickListener { abrirVistoria("ENTRADA") }
+        findViewById<Button>(R.id.btnVistoriaSaida).setOnClickListener { abrirVistoria("SAIDA") }
+        findViewById<Button>(R.id.btnEnviarAprovacao).setOnClickListener { enviarParaAprovacao() }
     }
 
     override fun onResume() {
@@ -79,6 +90,17 @@ class DetalheOSActivity : AppCompatActivity() {
             val veiculo = db.veiculoDao().getById(os.veiculoId)
             val servicos = db.servicoDao().getByOs(osId)
             val pecas = db.pecaDao().getByOs(osId)
+            veiculoIdAtual = os.veiculoId
+
+            val vistorias = db.vistoriaDao().getByOs(osId)
+            txtVistorias.text = if (vistorias.isEmpty()) {
+                getString(R.string.vistoria_nenhuma)
+            } else {
+                vistorias.joinToString("\n") { v ->
+                    val label = if (v.tipo == "SAIDA") "Saída" else "Entrada"
+                    "• $label — ${v.data} (KM ${v.quilometragem.ifBlank { "—" }})"
+                }
+            }
 
             txtCabecalho.text = "OS #$osId - ${os.status} | ${cliente?.nome ?: ""}"
             txtDescricao.text =
@@ -112,19 +134,64 @@ class DetalheOSActivity : AppCompatActivity() {
         return if (lines.isEmpty()) "$title: vazio" else "$title:\n- ${lines.joinToString("\n- ")}"
     }
 
+    /**
+     * Busca o catálogo no servidor e mostra uma lista para o usuário escolher.
+     * Ao escolher, preenche os campos (nome + valor) — sem digitar na mão.
+     */
+    private fun escolherDoCatalogo(tipo: String, onPick: (nome: String, valor: Double) -> Unit) {
+        val config = ServerConfig(this)
+        if (!config.isLoggedIn) {
+            Toast.makeText(this, getString(R.string.catalogo_precisa_servidor), Toast.LENGTH_LONG).show()
+            return
+        }
+        lifecycleScope.launch {
+            val arr = try {
+                if (tipo == "servico") ApiClient(config).getCatalogoServicos()
+                else ApiClient(config).getCatalogoProdutos()
+            } catch (e: Exception) {
+                Toast.makeText(this@DetalheOSActivity, e.message ?: getString(R.string.catalogo_indisponivel), Toast.LENGTH_LONG).show()
+                return@launch
+            }
+            if (arr.length() == 0) {
+                Toast.makeText(this@DetalheOSActivity, getString(R.string.catalogo_vazio), Toast.LENGTH_LONG).show()
+                return@launch
+            }
+            val nomes = Array(arr.length()) { i ->
+                val o = arr.getJSONObject(i)
+                "${o.optString("nome")}  —  ${brl.format(o.optDouble("valor", 0.0))}"
+            }
+            AlertDialog.Builder(this@DetalheOSActivity)
+                .setTitle(getString(R.string.catalogo_selecionar))
+                .setItems(nomes) { _, which ->
+                    val o = arr.getJSONObject(which)
+                    onPick(o.optString("nome"), o.optDouble("valor", 0.0))
+                }
+                .setNegativeButton(getString(R.string.cancelar), null)
+                .show()
+        }
+    }
+
     private fun showServicoDialog() {
         val layout = LinearLayoutCompat(this).apply {
             orientation = LinearLayoutCompat.VERTICAL
             setPadding(40, 20, 40, 10)
         }
+        val btnCatalogo = Button(this).apply { text = getString(R.string.catalogo_selecionar) }
         val descricao = EditText(this).apply { hint = getString(R.string.descricao) }
         val valor = EditText(this).apply {
             hint = getString(R.string.valor)
             inputType = android.text.InputType.TYPE_CLASS_NUMBER or
                 android.text.InputType.TYPE_NUMBER_FLAG_DECIMAL
         }
+        layout.addView(btnCatalogo)
         layout.addView(descricao)
         layout.addView(valor)
+        btnCatalogo.setOnClickListener {
+            escolherDoCatalogo("servico") { nome, v ->
+                descricao.setText(nome)
+                valor.setText(v.toString())
+            }
+        }
 
         AlertDialog.Builder(this)
             .setTitle(getString(R.string.adicionar_servico))
@@ -150,6 +217,7 @@ class DetalheOSActivity : AppCompatActivity() {
             orientation = LinearLayoutCompat.VERTICAL
             setPadding(40, 20, 40, 10)
         }
+        val btnCatalogo = Button(this).apply { text = getString(R.string.catalogo_selecionar) }
         val descricao = EditText(this).apply { hint = getString(R.string.descricao) }
         val quantidade = EditText(this).apply {
             hint = getString(R.string.quantidade)
@@ -161,9 +229,17 @@ class DetalheOSActivity : AppCompatActivity() {
             inputType = android.text.InputType.TYPE_CLASS_NUMBER or
                 android.text.InputType.TYPE_NUMBER_FLAG_DECIMAL
         }
+        layout.addView(btnCatalogo)
         layout.addView(descricao)
         layout.addView(quantidade)
         layout.addView(valor)
+        btnCatalogo.setOnClickListener {
+            escolherDoCatalogo("produto") { nome, v ->
+                descricao.setText(nome)
+                if (quantidade.text.isNullOrBlank()) quantidade.setText("1")
+                valor.setText(v.toString())
+            }
+        }
 
         AlertDialog.Builder(this)
             .setTitle(getString(R.string.adicionar_peca))
@@ -184,6 +260,63 @@ class DetalheOSActivity : AppCompatActivity() {
             }
             .setNegativeButton(getString(R.string.cancelar), null)
             .show()
+    }
+
+    private fun abrirVistoria(tipo: String) {
+        if (veiculoIdAtual == 0) {
+            Toast.makeText(this, getString(R.string.vistoria_sem_veiculo), Toast.LENGTH_SHORT).show()
+            return
+        }
+        val intent = Intent(this, VistoriaActivity::class.java).apply {
+            putExtra("os_id", osId)
+            putExtra("veiculo_id", veiculoIdAtual)
+            putExtra("tipo", tipo)
+        }
+        startActivity(intent)
+    }
+
+    /**
+     * Publica a OS no servidor SQL e gera o link de aprovação para o cliente,
+     * abrindo o WhatsApp com a mensagem pronta. Requer login na aba "Servidor".
+     */
+    private fun enviarParaAprovacao() {
+        val config = ServerConfig(this)
+        if (!config.isLoggedIn) {
+            Toast.makeText(this, getString(R.string.aprovacao_precisa_servidor), Toast.LENGTH_LONG).show()
+            return
+        }
+        Toast.makeText(this, getString(R.string.aprovacao_enviando), Toast.LENGTH_SHORT).show()
+        lifecycleScope.launch {
+            try {
+                val osServer = SyncManager(this@DetalheOSActivity).publicarOs(osId)
+                val res = ApiClient(config).enviarAprovacao(osServer)
+                val link = res.optString("link")
+                val mensagem = res.optString("mensagem", link)
+                val telefone = res.optString("telefone").filter { it.isDigit() }
+                abrirWhatsApp(telefone, mensagem, link)
+            } catch (e: Exception) {
+                Toast.makeText(this@DetalheOSActivity, e.message, Toast.LENGTH_LONG).show()
+            }
+        }
+    }
+
+    private fun abrirWhatsApp(telefone: String, mensagem: String, link: String) {
+        val texto = Uri.encode(mensagem)
+        val url = if (telefone.isNotBlank()) {
+            "https://wa.me/55$telefone?text=$texto"
+        } else {
+            "https://wa.me/?text=$texto"
+        }
+        try {
+            startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)))
+        } catch (_: Exception) {
+            // Sem WhatsApp: mostra o link em um diálogo para copiar/compartilhar.
+            AlertDialog.Builder(this)
+                .setTitle(getString(R.string.aprovacao_link_titulo))
+                .setMessage(link)
+                .setPositiveButton(getString(R.string.salvar), null)
+                .show()
+        }
     }
 
     private fun finalizarOs() {

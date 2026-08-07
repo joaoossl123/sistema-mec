@@ -1,0 +1,25 @@
+{
+  "name": "sistema-mec-desktop",
+  "version": "1.0.0",
+  "description": "App Local (desktop) do Sistema Mec. Sobe o servidor e abre a interface como um programa.",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder"
+  },
+  "author": "Joao Marcos",
+  "license": "MIT",
+  "build": {
+    "appId": "com.joaomarcos.sistemamec.desktop",
+    "productName": "Sistema Mec",
+    "files": ["main.js", "preload.js", "loading.html", "icon.*"],
+    "extraResources": [
+      { "from": "../server", "to": "server", "filter": ["**/*", "!node_modules/.cache/**", "!.env"] }
+    ],
+    "win": { "target": "nsis" }
+  },
+  "devDependencies": {
+    "electron": "^31.0.0",
+    "electron-builder": "^24.13.3"
+  }
+}

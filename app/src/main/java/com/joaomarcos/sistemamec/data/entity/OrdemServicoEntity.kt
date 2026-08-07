@@ -38,5 +38,7 @@ data class OrdemServicoEntity(
     val valorTotal: Double = 0.0,
     /** Quando true, o valor da OS entra em "recebidos" na gestão. */
     @ColumnInfo(name = "pago")
-    val pago: Boolean = false
+    val pago: Boolean = false,
+    /** Código global único (atribuído na sincronização). 0 = ainda não sincronizado. */
+    val codigo: Long = 0
 )

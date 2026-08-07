@@ -24,4 +24,7 @@ interface ClienteDao {
 
     @Query("SELECT * FROM cliente WHERE id = :id LIMIT 1")
     suspend fun getById(id: Int): ClienteEntity?
+
+    @Query("UPDATE cliente SET codigo = :codigo WHERE id = :id")
+    suspend fun setCodigo(id: Int, codigo: Long)
 }

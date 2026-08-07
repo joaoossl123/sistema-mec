@@ -27,4 +27,7 @@ interface VeiculoDao {
 
     @Query("SELECT * FROM veiculo WHERE id = :id LIMIT 1")
     suspend fun getById(id: Int): VeiculoEntity?
+
+    @Query("UPDATE veiculo SET codigo = :codigo WHERE id = :id")
+    suspend fun setCodigo(id: Int, codigo: Long)
 }

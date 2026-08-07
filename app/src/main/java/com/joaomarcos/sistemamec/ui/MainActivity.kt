@@ -10,6 +10,7 @@ import com.joaomarcos.sistemamec.ui.clientes.ClientesFragment
 import com.joaomarcos.sistemamec.ui.config.ApiConfigFragment
 import com.joaomarcos.sistemamec.ui.gestao.GestaoFragment
 import com.joaomarcos.sistemamec.ui.os.OSFragment
+import com.joaomarcos.sistemamec.ui.servidor.ServidorFragment
 import com.joaomarcos.sistemamec.ui.veiculos.VeiculosFragment
 
 class MainActivity : AppCompatActivity() {
@@ -19,6 +20,7 @@ class MainActivity : AppCompatActivity() {
         R.id.nav_veiculos to TAG_VEICULOS,
         R.id.nav_os to TAG_OS,
         R.id.nav_gestao to TAG_GESTAO,
+        R.id.nav_servidor to TAG_SERVIDOR,
         R.id.nav_api to TAG_API,
     )
 
@@ -69,6 +71,7 @@ class MainActivity : AppCompatActivity() {
             R.id.nav_veiculos -> getString(R.string.veiculos)
             R.id.nav_os -> getString(R.string.ordens_servico)
             R.id.nav_gestao -> getString(R.string.gestao_titulo)
+            R.id.nav_servidor -> getString(R.string.servidor_titulo)
             R.id.nav_api -> getString(R.string.config_titulo)
             else -> getString(R.string.app_name)
         }
@@ -78,6 +81,7 @@ class MainActivity : AppCompatActivity() {
         R.id.nav_veiculos -> VeiculosFragment()
         R.id.nav_os -> OSFragment()
         R.id.nav_gestao -> GestaoFragment()
+        R.id.nav_servidor -> ServidorFragment()
         R.id.nav_api -> ApiConfigFragment()
         else -> ClientesFragment()
     }
@@ -87,6 +91,7 @@ class MainActivity : AppCompatActivity() {
         private const val TAG_VEICULOS = "tab_veiculos"
         private const val TAG_OS = "tab_os"
         private const val TAG_GESTAO = "tab_gestao"
+        private const val TAG_SERVIDOR = "tab_servidor"
         private const val TAG_API = "tab_api"
     }
 }

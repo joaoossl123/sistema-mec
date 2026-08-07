@@ -1,0 +1,25 @@
+{
+  "name": "sistema-mec-server",
+  "version": "1.0.0",
+  "description": "Backend REST API + banco SQL (MySQL) do Sistema Mec. Integra Android, Web e App Local.",
+  "main": "src/index.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "node --watch src/index.js",
+    "smoke": "node test-smoke.js"
+  },
+  "author": "Joao Marcos",
+  "license": "MIT",
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "cheerio": "^1.2.0",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "google-auth-library": "^10.9.0",
+    "jsonwebtoken": "^9.0.2",
+    "multer": "^2.2.0",
+    "mysql2": "^3.11.0"
+  }
+}

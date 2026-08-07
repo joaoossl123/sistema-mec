@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sistema Mec — Entrar</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="auth-wrap">
+    <div class="auth-card">
+      <div class="brand">
+        <div class="logo">🔧</div>
+        <div>
+          <h1>Sistema Mec</h1>
+          <small>Gestão de oficina mecânica</small>
+        </div>
+      </div>
+
+      <div class="tabs-auth">
+        <button id="tab-login" class="active" type="button">Entrar</button>
+        <button id="tab-register" type="button">Criar conta</button>
+      </div>
+
+      <!-- Login -->
+      <form id="form-login">
+        <label>E-mail</label>
+        <input type="email" id="login-email" placeholder="admin@oficina.com" autocomplete="username" required />
+        <label>Senha</label>
+        <input type="password" id="login-senha" placeholder="••••••" autocomplete="current-password" required />
+        <div style="height:16px"></div>
+        <button class="btn block" type="submit">Entrar</button>
+      </form>
+
+      <!-- Registro -->
+      <form id="form-register" style="display:none">
+        <label>Nome</label>
+        <input type="text" id="reg-nome" placeholder="Seu nome" required />
+        <label>E-mail</label>
+        <input type="email" id="reg-email" placeholder="voce@oficina.com" required />
+        <label>Senha</label>
+        <input type="password" id="reg-senha" placeholder="mínimo 4 caracteres" required />
+        <div style="height:16px"></div>
+        <button class="btn block" type="submit">Criar conta e entrar</button>
+      </form>
+
+      <!-- Login com Google (aparece só se o servidor tiver GOOGLE_CLIENT_ID) -->
+      <div id="google-area" style="display:none">
+        <div class="or-sep"><span>ou</span></div>
+        <div id="google-btn" style="display:flex;justify-content:center"></div>
+      </div>
+
+      <div id="msg" class="msg"></div>
+    </div>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/login.js"></script>
+</body>
+</html>

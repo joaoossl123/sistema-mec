@@ -27,5 +27,7 @@ data class VeiculoEntity(
     val modelo: String,
     val placa: String,
     val ano: String,
-    val cor: String
+    val cor: String,
+    /** Código global único (atribuído na sincronização). 0 = ainda não sincronizado. */
+    val codigo: Long = 0
 )

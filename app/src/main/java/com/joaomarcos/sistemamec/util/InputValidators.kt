@@ -17,7 +17,7 @@ object InputValidators {
 
     fun isValidBrazilPhone(phone: String): Boolean {
         val digits = phone.filter { it.isDigit() }
-        return digits.length == 9
+        return digits.length == 8
     }
 
     fun normalizeBrazilPhoneDigits(phone: String): String =

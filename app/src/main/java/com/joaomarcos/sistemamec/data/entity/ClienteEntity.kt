@@ -10,5 +10,7 @@ data class ClienteEntity(
     val nome: String,
     val telefone: String,
     val email: String,
-    val observacao: String
+    val observacao: String,
+    /** Código global único (atribuído na sincronização). 0 = ainda não sincronizado. */
+    val codigo: Long = 0
 )

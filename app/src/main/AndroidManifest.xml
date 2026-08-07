@@ -36,6 +36,9 @@
         </provider>
 
         <activity
+            android:name=".ui.os.VistoriaActivity"
+            android:exported="false" />
+        <activity
             android:name=".ui.os.DetalheOSActivity"
             android:exported="false" />
         <activity

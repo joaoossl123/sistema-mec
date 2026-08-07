@@ -34,6 +34,9 @@ interface OrdemServicoDao {
     @Query("UPDATE ordem_servico SET pago = :pago WHERE id = :osId")
     suspend fun updatePago(osId: Int, pago: Int)
 
+    @Query("UPDATE ordem_servico SET codigo = :codigo WHERE id = :osId")
+    suspend fun setCodigo(osId: Int, codigo: Long)
+
     @Query(
         """SELECT COALESCE(SUM(valor_total), 0) FROM ordem_servico 
         WHERE UPPER(TRIM(IFNULL(status,''))) != 'FINALIZADA'"""
